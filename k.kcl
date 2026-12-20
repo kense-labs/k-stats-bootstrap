@@ -1,6 +1,6 @@
 package {
     name = "stats_bootstrap"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K1649 K 重采样区间 (科学计算与智能 / 概率与统计)"

@@ -1,4 +1,4 @@
-namespace core;
+namespace stats_bootstrap_core;
 
 import std;
 

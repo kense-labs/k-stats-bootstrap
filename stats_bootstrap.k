@@ -1,7 +1,7 @@
 namespace stats_bootstrap;
 
 import std;
-import .internal.core;
+import .internal.stats_bootstrap_core;
 
 struct BootstrapCI {
     ok:       bool = false,
@@ -29,10 +29,10 @@ fn resample(xs: const f64[:], reps: i64, alpha: f64, seed: i64) -> BootstrapCI {
     var means: f64[200] = [0.0; 200];
     for r in 0..reps {
         var s = 0.0;
-        for i in 0..n { s += xs[core::lcg_idx(st, n)]; }
+        for i in 0..n { s += xs[stats_bootstrap_core::lcg_idx(st, n)]; }
         means[r] = s / (n * 1.0);
     }
-    core::sort_f(means[..], reps);
+    stats_bootstrap_core::sort_f(means[..], reps);
     var lo_i: i64 = 0;
     let lo_target = 0.5 * alpha * ((reps - 1) * 1.0);
     while lo_i + 1 < reps && ((lo_i + 1) * 1.0) <= lo_target { lo_i += 1; }
