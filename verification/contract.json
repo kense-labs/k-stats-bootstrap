@@ -1,0 +1,8 @@
+{
+  "scope": "确定性自助法（Bootstrap）重采样均值置信区间估计器，保证 lo <= mean <= hi 且区间位于样本极值之间。",
+  "domain": "样本量、重采样次数与置信水平 alpha 共 24 组状态。",
+  "mutant": [
+    "    if n < 2 || reps < 10 || reps > 200 || alpha <= 0.0 || alpha >= 1.0 {",
+    "    if n < 2 || reps < 10 || reps >= 200 || alpha <= 0.0 || alpha >= 1.0 {"
+  ]
+}
